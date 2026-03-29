@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#080814">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Alanya Su Falı — Mistik Fal Rehberi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#d4a843;--gl:#f0c86a;--bg:#080814;--bg2:rgba(255,255,255,.028);--text:#e8d5b0;--muted:#806040;--brd:rgba(212,168,67,.18);--purple:#6b3fa0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Text',Georgia,serif;min-height:100vh;overflow-x:hidden}
+#cv{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 16px 100px}
+/* ── PAGE SYSTEM ── */
+.page{display:none}.page.active{display:block}
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(8,8,20,.95) 80%,transparent);backdrop-filter:blur(8px)}
+.logo-sm{font-family:'Cinzel',serif;font-size:15px;color:var(--gold);letter-spacing:.08em;cursor:pointer}
+.topright{display:flex;gap:8px;align-items:center}
+.lbtn{background:transparent;border:1px solid rgba(212,168,67,.22);color:var(--muted);font-size:10px;padding:3px 10px;border-radius:20px;cursor:pointer;font-family:'Cinzel',serif;transition:all .2s}
+.lbtn.active,.lbtn:hover{border-color:var(--gold);color:var(--gold)}
+.nav-icon{background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.2);color:var(--gold);font-size:13px;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:'Cinzel',serif;transition:all .2s;white-space:nowrap}
+.nav-icon:hover{background:rgba(212,168,67,.16)}
+.nav-icon.active{background:rgba(212,168,67,.18);border-color:var(--gold)}
+/* ── HEADER ── */
+header{text-align:center;padding:40px 0 30px;animation:fadeDown .8s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.moon-wrap{position:relative;width:76px;height:76px;margin:0 auto 18px}
+.moon-wrap svg{filter:drop-shadow(0 0 20px rgba(212,168,67,.65));animation:mP 5s ease-in-out infinite}
+@keyframes mP{0%,100%{filter:drop-shadow(0 0 20px rgba(212,168,67,.55))}50%{filter:drop-shadow(0 0 42px rgba(212,168,67,.95))}}
+.morbit{position:absolute;width:116px;height:116px;top:-20px;left:-20px;border-radius:50%;border:1px solid rgba(212,168,67,.12);animation:orbit 12s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.odot{position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 8px var(--gold)}
+h1{font-family:'Cinzel',serif;font-size:clamp(20px,5vw,48px);font-weight:700;letter-spacing:.1em;color:var(--gold);text-shadow:0 0 50px rgba(212,168,67,.35);line-height:1.1}
+.tagline{font-size:13px;color:var(--muted);margin-top:8px;font-style:italic;letter-spacing:.07em}
+.divider{display:flex;align-items:center;gap:13px;margin:22px 0}
+.dline{flex:1;height:1px;background:linear-gradient(90deg,transparent,#4a3520,transparent)}
+.dgem{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:1px;box-shadow:0 0 14px rgba(212,168,67,.7)}
+/* ── PRICING ── */
+.pricing{background:rgba(212,168,67,.05);border:1px solid var(--brd);border-radius:13px;padding:14px 16px;margin-bottom:22px;text-align:center;animation:fadeUp .8s .2s ease both}
+.pricing p{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.price-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pbadge{background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.28);border-radius:22px;padding:4px 14px;font-family:'Cinzel',serif;font-size:11px;color:var(--gl);white-space:nowrap;cursor:pointer;transition:all .2s}
+.pbadge:hover{background:rgba(212,168,67,.16);border-color:var(--gold)}
+/* ── FALCI PROFİLLERİ ── */
+.falcilar{margin-bottom:24px;animation:fadeUp .8s .15s ease both}
+.falcilar-title{font-family:'Cinzel',serif;font-size:13px;color:var(--muted);letter-spacing:.12em;text-align:center;margin-bottom:14px}
+.falci-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.falci-scroll::-webkit-scrollbar{display:none}
+.falci-card{flex-shrink:0;width:130px;background:var(--bg2);border:1px solid var(--brd);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .3s}
+.falci-card:hover,.falci-card.selected{border-color:var(--gold);background:rgba(212,168,67,.07);box-shadow:0 0 18px rgba(212,168,67,.12)}
+.falci-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid rgba(212,168,67,.3)}
+.falci-name{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);margin-bottom:3px}
+.falci-uzman{font-size:10px;color:var(--muted);font-style:italic;margin-bottom:5px}
+.falci-stars{color:#d4a843;font-size:10px;letter-spacing:1px}
+.falci-btn{background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.25);color:var(--gl);font-family:'Cinzel',serif;font-size:9px;padding:3px 8px;border-radius:10px;cursor:pointer;margin-top:5px;width:100%;letter-spacing:.04em}
+/* ── TABS ── */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;animation:fadeUp .8s .3s ease both}
+@media(min-width:560px){.tabs{grid-template-columns:repeat(6,1fr)}}
+.tab{background:var(--bg2);border:1px solid var(--brd);color:#a08060;font-family:'Cinzel',serif;font-size:10px;padding:11px 4px;border-radius:9px;cursor:pointer;transition:all .28s;text-align:center;letter-spacing:.03em;-webkit-appearance:none}
+.tab:hover{border-color:rgba(212,168,67,.45);color:var(--gold);background:rgba(212,168,67,.04)}
+.tab.active{background:rgba(212,168,67,.09);border-color:var(--gold);color:var(--gl);box-shadow:0 0 18px rgba(212,168,67,.12)}
+.tab-ico{display:block;font-size:18px;margin-bottom:4px}
+/* ── PANEL ── */
+.panel{background:var(--bg2);border:1px solid var(--brd);border-radius:16px;padding:22px;animation:fadeUp .6s ease both}
+.ptitle{font-family:'Cinzel',serif;font-size:17px;color:var(--gold);margin-bottom:4px;text-align:center}
+.psub{color:var(--muted);text-align:center;font-style:italic;margin-bottom:18px;font-size:14px}
+/* ── FORM ── */
+.flabel{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.13em;color:#a08060;margin-bottom:5px;text-transform:uppercase}
+input[type=text],input[type=date],input[type=email],input[type=password],textarea,select{width:100%;background:rgba(0,0,0,.42);border:1px solid var(--brd);border-radius:8px;color:var(--text);font-family:'Crimson Text',serif;font-size:15px;padding:10px 14px;outline:none;transition:border-color .25s;margin-bottom:14px;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{border-color:rgba(212,168,67,.58);box-shadow:0 0 16px rgba(212,168,67,.08)}
+select option{background:#160828;color:var(--text)}
+textarea{min-height:82px;resize:vertical}
+/* ── UPLOAD ── */
+.upzone{border:2px dashed rgba(212,168,67,.22);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;transition:all .28s;margin-bottom:14px;background:rgba(212,168,67,.018);position:relative;overflow:hidden}
+.upzone:hover,.upzone.drag{border-color:rgba(212,168,67,.58);background:rgba(212,168,67,.05)}
+.upzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.uico{font-size:30px;display:block;margin-bottom:6px}
+.upzone p{color:var(--muted);font-size:13px}
+.upzone strong{color:var(--gold)}
+.img-prev{max-width:100%;max-height:170px;border-radius:8px;margin-top:8px;display:none;border:1px solid rgba(212,168,67,.28)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:460px){.g2{grid-template-columns:1fr}}
+/* ── BTN ── */
+.btn{width:100%;padding:13px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(212,168,67,.13),rgba(140,70,200,.13));color:var(--gl);font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:.1em;cursor:pointer;transition:all .28s;margin-top:5px;-webkit-appearance:none}
+.btn:hover:not(:disabled){background:linear-gradient(135deg,rgba(212,168,67,.22),rgba(140,70,200,.22));box-shadow:0 0 28px rgba(212,168,67,.2);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn-sm{font-size:11px;padding:9px;margin-top:3px}
+.btn-outline{background:transparent;border:1px solid rgba(212,168,67,.3);color:var(--muted)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,.05)}
+/* ── TAROT ── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.tcard{aspect-ratio:2/3;border:1px solid rgba(212,168,67,.18);border-radius:10px;cursor:pointer;transition:all .36s;position:relative;overflow:hidden;background:linear-gradient(158deg,#1a0a2e,#0d0620);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.tcard:not(.rev):hover{border-color:rgba(212,168,67,.5);box-shadow:0 0 20px rgba(212,168,67,.14);transform:translateY(-4px) scale(1.02)}
+.tcard .cbp{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(212,168,67,.03) 8px,rgba(212,168,67,.03) 9px),repeating-linear-gradient(-45deg,transparent,transparent 8px,rgba(140,50,200,.03) 8px,rgba(140,50,200,.03) 9px)}
+.tcard .csi{font-size:20px;position:relative;z-index:1}
+.tcard .chi{font-size:9px;color:#604090;font-family:'Cinzel',serif;margin-top:4px;letter-spacing:.07em;position:relative;z-index:1}
+.tcard.rev{cursor:default;border-color:rgba(212,168,67,.42);background:linear-gradient(158deg,#1f0a35,#120830)}
+.tcard.rev .cbp{opacity:.22}
+.tcard .cc{position:relative;z-index:1;text-align:center;padding:6px 4px;display:none}
+.tcard.rev .cc{display:block;animation:cardR .5s ease}
+@keyframes cardR{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.tcard.rev .csi,.tcard.rev .chi{display:none}
+.ce{font-size:19px;display:block;margin-bottom:3px}
+.cn{font-family:'Cinzel',serif;font-size:8px;color:var(--gold);letter-spacing:.04em;margin-bottom:3px}
+.cm{font-size:9.5px;color:#a08060;font-style:italic;line-height:1.35}
+/* ── WATER ── */
+.wanim{width:100%;height:58px;border-radius:10px;margin-bottom:14px;background:linear-gradient(180deg,#0a1a28,#0d2840);position:relative;overflow:hidden}
+.ww{position:absolute;bottom:0;left:-10%;width:120%;height:46px;background:rgba(40,100,160,.38);border-radius:50% 50% 0 0/24px 24px 0 0;animation:wave 3.2s ease-in-out infinite}
+.ww2{animation-delay:1.6s;background:rgba(40,80,140,.26)}
+@keyframes wave{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-8px) scaleX(1.04)}}
+/* ── LOADER / RESULT ── */
+.loader{text-align:center;padding:22px 0;display:none}
+.loader.on{display:block}
+.orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(190,150,255,.6),rgba(80,20,160,.85),rgba(18,4,45,1));margin:0 auto 11px;box-shadow:0 0 38px rgba(110,40,200,.48);animation:oP 2s ease-in-out infinite}
+@keyframes oP{0%,100%{transform:scale(1);box-shadow:0 0 38px rgba(110,40,200,.48)}50%{transform:scale(1.07);box-shadow:0 0 60px rgba(155,70,240,.7)}}
+.ltxt{color:var(--muted);font-style:italic;font-size:14px}
+.result{display:none;margin-top:18px;padding:20px;border:1px solid rgba(212,168,67,.28);border-radius:12px;background:linear-gradient(135deg,rgba(18,6,38,.9),rgba(6,3,18,.9));animation:fadeUp .7s ease}
+.result.on{display:block}
+.rhead{display:flex;align-items:center;gap:10px;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid rgba(212,168,67,.12)}
+.rorb{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold),#7a3a00);box-shadow:0 0 16px rgba(212,168,67,.38);flex-shrink:0;animation:oP 3.5s infinite}
+.rtitle{font-family:'Cinzel',serif;font-size:13px;color:var(--gold)}
+.rsub{font-size:11.5px;color:var(--muted);font-style:italic}
+.rtext{font-size:15.5px;line-height:1.9;color:#d5c5a5;white-space:pre-wrap}
+.tcur{display:inline-block;width:2px;height:15px;background:var(--gold);vertical-align:middle;animation:blink .8s infinite;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+/* ── SHARE BAR ── */
+.share-bar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.share-btn{flex:1;min-width:90px;padding:9px;border-radius:9px;border:1px solid;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.05em;cursor:pointer;transition:all .2s;background:transparent;display:flex;align-items:center;justify-content:center;gap:5px}
+.share-wa{border-color:rgba(37,211,102,.4);color:#25d366}
+.share-wa:hover{background:rgba(37,211,102,.1)}
+.share-ig{border-color:rgba(225,48,108,.4);color:#e1306c}
+.share-ig:hover{background:rgba(225,48,108,.1)}
+.share-cp{border-color:rgba(212,168,67,.4);color:var(--gold)}
+.share-cp:hover{background:rgba(212,168,67,.1)}
+/* ── PAYMENT MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex;animation:fadeUp .3s ease}
+.modal{background:linear-gradient(135deg,#0e0520,#080814);border:1px solid rgba(212,168,67,.3);border-radius:18px;padding:28px;width:100%;max-width:420px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.modal h2{font-family:'Cinzel',serif;font-size:17px;color:var(--gold);text-align:center;margin-bottom:6px}
+.modal p{color:var(--muted);font-size:13px;text-align:center;margin-bottom:20px;font-style:italic}
+.pkg-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.pkg{border:1px solid rgba(212,168,67,.2);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .25s}
+.pkg:hover,.pkg.sel{border-color:var(--gold);background:rgba(212,168,67,.08)}
+.pkg-name{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);margin-bottom:3px}
+.pkg-price{font-size:15px;font-weight:600;color:var(--gl)}
+.pkg-desc{font-size:9px;color:var(--muted);margin-top:2px}
+#card-element{background:rgba(0,0,0,.4);border:1px solid rgba(212,168,67,.2);border-radius:8px;padding:13px;margin-bottom:14px}
+.pay-tabs{display:flex;gap:8px;margin-bottom:16px}
+.pay-tab{flex:1;padding:9px;border-radius:8px;border:1px solid rgba(212,168,67,.2);background:transparent;color:var(--muted);font-family:'Cinzel',serif;font-size:10px;cursor:pointer;text-align:center;transition:all .2s}
+.pay-tab.active{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,.06)}
+/* ── AUTH MODAL ── */
+.auth-tabs{display:flex;gap:0;margin-bottom:18px;border:1px solid rgba(212,168,67,.2);border-radius:9px;overflow:hidden}
+.auth-tab{flex:1;padding:10px;background:transparent;border:none;color:var(--muted);font-family:'Cinzel',serif;font-size:11px;cursor:pointer;transition:all .2s}
+.auth-tab.active{background:rgba(212,168,67,.1);color:var(--gold)}
+/* ── USER MENU ── */
+.user-menu{background:linear-gradient(135deg,#0e0520,#080814);border:1px solid rgba(212,168,67,.3);border-radius:12px;padding:14px;min-width:200px;text-align:center}
+.user-menu-name{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:10px}
+.user-menu-email{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:14px}
+/* ── HISTORY PAGE ── */
+.hist-item{background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .2s}
+.hist-item:hover{border-color:rgba(212,168,67,.4)}
+.hist-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hist-type{font-family:'Cinzel',serif;font-size:11px;color:var(--gold)}
+.hist-date{font-size:11px;color:var(--muted)}
+.hist-preview{font-size:13px;color:#a09080;font-style:italic;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hist-expand{font-size:13px;line-height:1.8;color:#d5c5a5;white-space:pre-wrap;display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(212,168,67,.1)}
+/* ── ADMIN PAGE ── */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+@media(min-width:500px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--bg2);border:1px solid var(--brd);border-radius:11px;padding:14px;text-align:center}
+.stat-val{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);display:block}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:3px}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px}
+.admin-table th{font-family:'Cinzel',serif;font-size:10px;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:1px solid var(--brd);letter-spacing:.06em}
+.admin-table td{padding:8px 6px;border-bottom:1px solid rgba(212,168,67,.06);color:#c0a880}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-family:'Cinzel',serif}
+.badge-ok{background:rgba(40,160,80,.15);color:#40c070;border:1px solid rgba(40,160,80,.25)}
+.badge-pend{background:rgba(212,168,67,.12);color:var(--gold);border:1px solid rgba(212,168,67,.25)}
+/* ── FALCI MODAL ── */
+.falci-modal-card{background:linear-gradient(135deg,#120830,#0a0420);border:1px solid rgba(212,168,67,.3);border-radius:16px;padding:24px;text-align:center}
+.falci-big-avatar{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:42px;border:2px solid rgba(212,168,67,.4);background:rgba(212,168,67,.06)}
+.falci-bio{font-size:14px;color:#c0a880;line-height:1.8;text-align:left;margin-top:14px;font-style:italic}
+/* ── WHATSAPP FLOAT ── */
+#wa-float{position:fixed;bottom:86px;left:18px;z-index:9998;animation:waPulse 3s ease-in-out infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+#wa-float a{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#128c3e,#25d366);border-radius:50px;padding:11px 16px 11px 12px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.35)}
+#wa-float .wa-ico{font-size:22px;line-height:1}
+#wa-float .wa-txt{display:none;font-family:'Cinzel',serif;font-size:11px;color:white;letter-spacing:.05em;white-space:nowrap}
+#wa-float a:hover .wa-txt{display:block}
+#wa-float .wa-label{font-size:9px;color:rgba(255,255,255,.8);font-family:'Cinzel',serif;text-align:center;margin-top:4px;letter-spacing:.04em}
+/* ── CHAT ── */
+#chatBubble{position:fixed;bottom:22px;right:18px;z-index:9999}
+#chatToggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#d4a843,#7a3500);border:none;cursor:pointer;box-shadow:0 0 24px rgba(212,168,67,.5);display:flex;align-items:center;justify-content:center;font-size:21px;animation:oP 4s infinite;-webkit-appearance:none;transition:transform .2s}
+#chatToggle:hover{transform:scale(1.08)}
+#chatPanel{position:fixed;bottom:84px;right:18px;width:min(310px,calc(100vw - 36px));background:rgba(10,4,26,.97);border:1px solid rgba(212,168,67,.28);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 0 50px rgba(70,15,150,.45);backdrop-filter:blur(12px)}
+#chatPanel.open{display:flex;animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.chdr{padding:12px 14px;border-bottom:1px solid rgba(212,168,67,.12);display:flex;align-items:center;gap:9px}
+.cavtr{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold),#7a3a00);box-shadow:0 0 11px rgba(212,168,67,.38);flex-shrink:0}
+.cname{font-family:'Cinzel',serif;font-size:11.5px;color:var(--gold)}
+.cstat{font-size:10px;color:var(--muted);font-style:italic}
+.cclose{margin-left:auto;background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:0 3px;line-height:1}
+.cmsgs{overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px;min-height:160px;max-height:250px}
+.cmsgs::-webkit-scrollbar{width:2px}
+.cmsgs::-webkit-scrollbar-thumb{background:rgba(212,168,67,.2);border-radius:2px}
+.cmsg{max-width:86%;padding:8px 11px;border-radius:11px;font-size:12.5px;line-height:1.55}
+.cmsg.bot{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.13);color:#d5c5a5;align-self:flex-start;border-radius:4px 11px 11px 11px}
+.cmsg.usr{background:rgba(130,60,200,.14);border:1px solid rgba(150,80,200,.2);color:#e0d0f0;align-self:flex-end;border-radius:11px 4px 11px 11px}
+.dots{display:inline-flex;gap:3px;align-items:center}
+.dots span{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:dot .9s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.suggs{display:flex;flex-wrap:wrap;gap:5px;padding:0 11px 7px}
+.sug{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.2);color:#a08060;font-size:10.5px;padding:4px 10px;border-radius:14px;cursor:pointer;font-family:'Cinzel',serif;transition:all .2s}
+.sug:hover{border-color:rgba(212,168,67,.5);color:var(--gold)}
+.cinprow{display:flex;gap:6px;padding:9px 11px;border-top:1px solid rgba(212,168,67,.09)}
+#cinp{flex:1;background:rgba(0,0,0,.42);border:1px solid rgba(212,168,67,.18);border-radius:8px;color:var(--text);font-family:'Crimson Text',serif;font-size:13.5px;padding:7px 11px;outline:none;margin-bottom:0}
+#cinp:focus{border-color:rgba(212,168,67,.48);box-shadow:none}
+#csend{background:rgba(212,168,67,.14);border:1px solid rgba(212,168,67,.35);color:var(--gold);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:14px;flex-shrink:0;-webkit-appearance:none}
+/* ── REFERANS ── */
+.ref-box{background:rgba(212,168,67,.05);border:1px solid rgba(212,168,67,.2);border-radius:12px;padding:16px;margin-top:14px;text-align:center}
+.ref-code{font-family:'Cinzel',serif;font-size:20px;color:var(--gold);letter-spacing:.15em;margin:8px 0}
+.ref-desc{font-size:12px;color:var(--muted);font-style:italic}
+footer{text-align:center;margin-top:44px;color:#3a2510;font-size:11.5px;font-style:italic;line-height:2.2}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.4);color:var(--gl);font-family:'Cinzel',serif;font-size:12px;padding:10px 20px;border-radius:20px;z-index:99999;opacity:0;transition:opacity .3s;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<!-- WHATSAPP SEANS -->
+<div id="wa-float">
+  <a href="https://wa.me/905011397802?text=Merhaba,%20kişisel%20seans%20almak%20istiyorum." target="_blank">
+    <span class="wa-ico">📞</span>
+    <span class="wa-txt">Kişisel Seans</span>
+  </a>
+  <div class="wa-label">✦ Özel Seans ✦</div>
+</div>
+<!-- CHAT -->
+<div id="chatBubble">
+  <div id="chatPanel">
+    <div class="chdr">
+      <div class="cavtr"></div>
+      <div><div class="cname" id="cn">Mistik Rehber — Sena</div><div class="cstat">✦ Seninle burada...</div></div>
+      <button class="cclose" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="cmsgs" id="cmsgs"></div>
+    <div class="suggs" id="suggs"></div>
+    <div class="cinprow">
+      <input id="cinp" placeholder="Bir şey sor...">
+      <button id="csend" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+  <button id="chatToggle" onclick="toggleChat()">🔮</button>
+</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payModal')">✕</button>
+    <h2>✦ Hizmet Satın Al ✦</h2>
+    <p id="payDesc">Dilediğin paketi seç</p>
+    <div class="pkg-grid">
+      <div class="pkg sel" onclick="selPkg(this,350,'tek')" data-amt="350" data-name="Tek Fal">
+        <div class="pkg-name">Tek Fal</div>
+        <div class="pkg-price" id="pp1">350 ₺</div>
+        <div class="pkg-desc">1 okuma</div>
+      </div>
+      <div class="pkg" onclick="selPkg(this,750,'uc')" data-amt="750" data-name="3'lü Paket">
+        <div class="pkg-name">3'lü Paket</div>
+        <div class="pkg-price" id="pp2">750 ₺</div>
+        <div class="pkg-desc">3 okuma</div>
+      </div>
+      <div class="pkg" onclick="selPkg(this,1750,'aylik')" data-amt="1750" data-name="Aylık">
+        <div class="pkg-name">Aylık</div>
+        <div class="pkg-price" id="pp3">1750 ₺</div>
+        <div class="pkg-desc">Sınırsız</div>
+      </div>
+    </div>
+    <div class="pay-tabs">
+      <button class="pay-tab active" onclick="setPayTab('iyzico',this)">🇹🇷 iyzico ile Öde</button>
+    </div>
+    <div id="pay-iyzico">
+      <label class="flabel">Ad</label>
+      <input type="text" id="iyziName" placeholder="Adınız">
+      <label class="flabel">Soyad</label>
+      <input type="text" id="iyziSurname" placeholder="Soyadınız">
+      <label class="flabel">E-posta</label>
+      <input type="email" id="payEmail" placeholder="ornek@email.com">
+      <label class="flabel">Kart Üzerindeki İsim</label>
+      <input type="text" id="iyziCardName" placeholder="AD SOYAD">
+      <label class="flabel">Kart Numarası</label>
+      <input type="text" id="iyziCardNumber" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)">
+      <div class="g2">
+        <div>
+          <label class="flabel">Son Kullanma Tarihi</label>
+          <input type="text" id="iyziExpiry" placeholder="AA / YY" maxlength="7" oninput="fmtExpiry(this)">
+        </div>
+        <div>
+          <label class="flabel">CVV</label>
+          <input type="text" id="iyziCvc" placeholder="000" maxlength="4">
+        </div>
+      </div>
+      <button class="btn" id="payBtn" onclick="doPayment()">✦ ÖDE & BAŞLA ✦</button>
+    </div>
+    <p style="text-align:center;font-size:10px;color:var(--muted);margin-top:12px">🔒 256-bit SSL şifrelemeli güvenli ödeme</p>
+  </div>
+</div>
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div style="text-align:center;margin-bottom:16px">
+      <svg width="48" height="48" viewBox="0 0 80 80" fill="none" style="margin:0 auto">
+        <path d="M40 5C23.4 5 10 18.4 10 35C10 51.6 23.4 65 40 65C47.8 65 54.8 62.1 60 57.4C56.1 58.3 51.8 58.1 47.5 56.6C34.3 52.2 26.3 39.4 28.9 26.5C31.4 15 41.8 7.5 53.8 8.1C49.4 6.1 44.8 5 40 5Z" fill="#d4a843"/>
+      </svg>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="setAuthTab('giris',this)">Giriş Yap</button>
+      <button class="auth-tab" onclick="setAuthTab('kayit',this)">Hesap Aç</button>
+    </div>
+    <div id="auth-giris">
+      <label class="flabel">e-posta</label>
+      <input type="email" id="loginEmail" placeholder="ornek@email.com">
+      <label class="flabel">şifre</label>
+      <input type="password" id="loginPass" placeholder="••••••••">
+      <button class="btn" onclick="doLogin()">✦ GİRİŞ YAP ✦</button>
+      <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px;cursor:pointer" onclick="setAuthTab('admin',document.createElement('x'))">Admin girişi →</p>
+    </div>
+    <div id="auth-kayit" style="display:none">
+      <label class="flabel">adınız</label>
+      <input type="text" id="regName" placeholder="İsminiz">
+      <label class="flabel">e-posta</label>
+      <input type="email" id="regEmail" placeholder="ornek@email.com">
+      <label class="flabel">şifre</label>
+      <input type="password" id="regPass" placeholder="En az 6 karakter">
+      <button class="btn" onclick="doRegister()">✦ HESAP AÇ ✦</button>
+    </div>
+    <div id="auth-admin" style="display:none">
+      <label class="flabel">admin şifresi</label>
+      <input type="password" id="adminPass" placeholder="••••••••">
+      <button class="btn" onclick="doAdminLogin()">✦ ADMIN GİRİŞ ✦</button>
+    </div>
+  </div>
+</div>
+<!-- USER MENU MODAL -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('userModal')">✕</button>
+    <div class="user-menu">
+      <div class="user-menu-name" id="umName">—</div>
+      <div class="user-menu-email" id="umEmail">—</div>
+      <button class="btn btn-sm" onclick="goPage('history');closeModal('userModal')">📜 Fal Geçmişim</button>
+      <button class="btn btn-sm btn-outline" style="margin-top:8px" onclick="doLogout()">Çıkış Yap</button>
+    </div>
+  </div>
+</div>
+<!-- FALCI MODAL -->
+<div class="modal-overlay" id="falciModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('falciModal')">✕</button>
+    <div class="falci-modal-card" id="falciDetail"></div>
+    <button class="btn" style="margin-top:14px" onclick="bookFalci()">✦ SEANS AL ✦</button>
+  </div>
+</div>
+<!-- MAIN WRAP -->
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo-sm" onclick="goPage('main')">🌙 Alanya Su Falı</div>
+    <div class="topright">
+      <button class="lbtn active" onclick="setLang('tr')" id="ltr">TR</button>
+      <button class="lbtn" onclick="setLang('en')" id="len">EN</button>
+      <button class="nav-icon" onclick="goPage('history')" id="navHist">📜 Fallarım</button>
+      <button class="nav-icon" onclick="openAuth()" id="navUser">👤 Giriş</button>
+    </div>
+  </div>
+  <!-- MAIN PAGE -->
+  <div id="page-main" class="page active">
+    <header>
+      <div class="moon-wrap">
+        <div class="morbit"><div class="odot"></div></div>
+        <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+          <path d="M40 5C23.4 5 10 18.4 10 35C10 51.6 23.4 65 40 65C47.8 65 54.8 62.1 60 57.4C56.1 58.3 51.8 58.1 47.5 56.6C34.3 52.2 26.3 39.4 28.9 26.5C31.4 15 41.8 7.5 53.8 8.1C49.4 6.1 44.8 5 40 5Z" fill="#d4a843"/>
+          <circle cx="60" cy="17" r="3" fill="#d4a843" opacity=".65"/>
+          <circle cx="70" cy="27" r="2" fill="#d4a843" opacity=".45"/>
+        </svg>
+      </div>
+      <h1>ALANYA SU FALI</h1>
+      <p class="tagline">Mistik Fal Rehberi &nbsp;•&nbsp; Mystic Fortune Guide</p>
+    </header>
+    <div class="pricing">
+      <p>✦ HİZMET PAKETLERİ ✦</p>
+      <div class="price-row">
+        <span class="pbadge" onclick="openPayment()">Tek Fal <span id="p1">350 ₺</span></span>
+        <span class="pbadge" onclick="openPayment()">3'lü Paket <span id="p2">750 ₺</span></span>
+        <span class="pbadge" onclick="openPayment()">Aylık <span id="p3">1750 ₺</span></span>
+      </div>
+    </div>
+    <div class="divider"><div class="dline"></div><div class="dgem"></div><div class="dline"></div></div>
+    <!-- FALCILAR -->
+    <div class="falcilar">
+      <div class="falcilar-title">✦ FALCILARIMIZ ✦</div>
+      <div class="falci-scroll" id="falciScroll"></div>
+    </div>
+    <div class="divider"><div class="dline"></div><div class="dgem"></div><div class="dline"></div></div>
+    <!-- TABS: 6 fal türü -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('k')" id="tab-k"><span class="tab-ico">☕</span>Kahve</button>
+      <button class="tab" onclick="showTab('t')" id="tab-t"><span class="tab-ico">🎴</span>Tarot</button>
+      <button class="tab" onclick="showTab('y')" id="tab-y"><span class="tab-ico">✨</span>Yıldız</button>
+      <button class="tab" onclick="showTab('s')" id="tab-s"><span class="tab-ico">💧</span>Su Falı</button>
+      <button class="tab" onclick="showTab('e')" id="tab-e"><span class="tab-ico">🤚</span>El Falı</button>
+      <button class="tab" onclick="showTab('f')" id="tab-f"><span class="tab-ico">👁️</span>Yüz Falı</button>
+    </div>
+    <!-- KAHVE -->
+    <div id="p-k" class="panel">
+      <h2 class="ptitle">☕ Kahve Falı</h2>
+      <p class="psub">Fincandaki şekiller geleceğin habercisidir</p>
+      <label class="flabel">adınız</label>
+      <input type="text" id="kN" placeholder="Adınızı giriniz..."/>
+      <label class="flabel">sorunuz (isteğe bağlı)</label>
+      <textarea id="kQ" placeholder="Aklınızdaki soruyu yazın..."></textarea>
+      <label class="flabel">fincan fotoğrafı</label>
+      <div class="upzone" id="upzone-k">
+        <input type="file" accept="image/*" onchange="handlePhoto(this,'kPrev')">
+        <span class="uico">📷</span>
+        <p><strong>Fotoğrafınızı yükleyin</strong> ya da sürükleyin</p>
+        <img id="kPrev" class="img-prev" src="" alt="">
+      </div>
+      <button class="btn" onclick="readFal('k')">✦ FALI BAKTIR ✦</button>
+      <div class="loader" id="ld-k"><div class="orb"></div><p class="ltxt">Fincanınız okunuyor...</p></div>
+      <div class="result" id="r-k">
+        <div class="rhead"><div class="rorb"></div><div><div class="rtitle">Kahve Falınız</div><div class="rsub">Okuma tamamlandı</div></div></div>
+        <div class="rtext" id="r-k-t"></div>
+        <div class="share-bar">
+          <button class="share-btn share-wa" onclick="shareWA('k')">📲 WhatsApp</button>
+          <button class="share-btn share-ig" onclick="shareIG('k')">📸 Instagram</button>
+          <button class="share-btn share-cp" onclick="copyResult('k')">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+    <!-- TAROT -->
+    <div id="p-t" class="panel" style="display:none">
+      <h2 class="ptitle">🎴 Tarot Falı</h2>
+      <p class="psub">Üç kart seç, evren cevap versin</p>
+      <label class="flabel">adınız</label>
+      <input type="text" id="tN" placeholder="Adınızı giriniz..."/>
+      <label class="flabel">konu</label>
+      <select id="tK">
+        <option value="ask">Aşk & İlişki / Love & Relationship</option>
+        <option value="kariyer">Kariyer & Para / Career & Money</option>
+        <option value="saglik">Sağlık & Enerji / Health & Energy</option>
+        <option value="genel">Genel / General</option>
+      </select>
+      <p style="color:var(--muted);font-size:12.5px;margin-bottom:12px;font-style:italic">Üç karta tıklayarak açın →</p>
+      <div class="tgrid" id="tGrid"></div>
+      <button class="btn" id="tBtn" onclick="readFal('t')" disabled>✦ ANLAMI KEŞFET ✦</button>
+      <div class="loader" id="ld-t"><div class="orb"></div><p class="ltxt">Kartların sırrı açılıyor...</p></div>
+      <div class="result" id="r-t">
+        <div class="rhead"><div class="rorb"></div><div><div class="rtitle">Tarot Okumanız</div><div class="rsub">Üç kartın mesajı</div></div></div>
+        <div class="rtext" id="r-t-t"></div>
+        <div class="share-bar">
+          <button class="share-btn share-wa" onclick="shareWA('t')">📲 WhatsApp</button>
+          <button class="share-btn share-ig" onclick="shareIG('t')">📸 Instagram</button>
+          <button class="share-btn share-cp" onclick="copyResult('t')">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+    <!-- YILDIZ -->
+    <div id="p-y" class="panel" style="display:none">
+      <h2 class="ptitle">✨ Yıldız Haritası</h2>
+      <p class="psub">Doğum anındaki yıldızlar seni anlatır</p>
+      <div class="g2">
+        <div><label class="flabel">adınız</label><input type="text" id="yN" placeholder="İsminiz..."/></div>
+        <div><label class="flabel">doğum tarihi</label><input type="date" id="yD"/></div>
+        <div><label class="flabel">doğum saati</label><input type="text" id="yTi" placeholder="ör: 14:30"/></div>
+        <div><label class="flabel">doğum şehri</label><input type="text" id="yC" placeholder="ör: Alanya"/></div>
+      </div>
+      <label class="flabel">odak alanı</label>
+      <select id="yF">
+        <option value="karakter">Kişilik & Karakter</option>
+        <option value="ask">Aşk Hayatı</option>
+        <option value="kader">Kader & Misyon</option>
+        <option value="transit">2025 Transitleri</option>
+      </select>
+      <button class="btn" onclick="readFal('y')">✦ HARİTAMI OKU ✦</button>
+      <div class="loader" id="ld-y"><div class="orb"></div><p class="ltxt">Yıldız haritanız hesaplanıyor...</p></div>
+      <div class="result" id="r-y">
+        <div class="rhead"><div class="rorb"></div><div><div class="rtitle">Yıldız Haritanız</div><div class="rsub">Kozmik rehberlik</div></div></div>
+        <div class="rtext" id="r-y-t"></div>
+        <div class="share-bar">
+          <button class="share-btn share-wa" onclick="shareWA('y')">📲 WhatsApp</button>
+          <button class="share-btn share-ig" onclick="shareIG('y')">📸 Instagram</button>
+          <button class="share-btn share-cp" onclick="copyResult('y')">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+    <!-- SU FALI -->
+    <div id="p-s" class="panel" style="display:none">
+      <h2 class="ptitle">💧 Su Falı</h2>
+      <p class="psub">Suyun dalgaları gizemi taşır</p>
+      <div class="wanim"><div class="ww"></div><div class="ww ww2"></div></div>
+      <label class="flabel">adınız</label><input type="text" id="sN" placeholder="Adınız..."/>
+      <div class="g2">
+        <div><label class="flabel">su rengi</label><select id="sC"><option value="berrak">Berrak / Clear</option><option value="mavi">Mavi / Blue</option><option value="yesil">Yeşil / Green</option><option value="bulank">Bulanık / Murky</option></select></div>
+        <div><label class="flabel">vakit</label><select id="sH"><option value="sabah">Sabah</option><option value="oglen">Öğlen</option><option value="aksam">Akşam</option><option value="gece">Gece</option></select></div>
+      </div>
+      <label class="flabel">sorunuz</label>
+      <textarea id="sQ" placeholder="Sormak istediğiniz soruyu yazın..."></textarea>
+      <button class="btn" onclick="readFal('s')">✦ SUYU OKU ✦</button>
+      <div class="loader" id="ld-s"><div class="orb"></div><p class="ltxt">Suyun dili dinleniyor...</p></div>
+      <div class="result" id="r-s">
+        <div class="rhead"><div class="rorb"></div><div><div class="rtitle">Su Falınız</div><div class="rsub">Suyun sırrı açıklandı</div></div></div>
+        <div class="rtext" id="r-s-t"></div>
+        <div class="share-bar">
+          <button class="share-btn share-wa" onclick="shareWA('s')">📲 WhatsApp</button>
+          <button class="share-btn share-ig" onclick="shareIG('s')">📸 Instagram</button>
+          <button class="share-btn share-cp" onclick="copyResult('s')">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+    <!-- EL FALI -->
+    <div id="p-e" class="panel" style="display:none">
+      <h2 class="ptitle">🤚 El Falı</h2>
+      <p class="psub">Elindeki çizgiler kaderinin haritasıdır</p>
+      <label class="flabel">adınız</label><input type="text" id="eN" placeholder="Adınızı giriniz..."/>
+      <label class="flabel">el fotoğrafı (avuç içi)</label>
+      <div class="upzone" id="upzone-e">
+        <input type="file" accept="image/*" onchange="handlePhoto(this,'ePrev')">
+        <span class="uico">🤚</span>
+        <p><strong>Avuç içi fotoğrafınızı yükleyin</strong> — iyi aydınlatılmış olsun</p>
+        <img id="ePrev" class="img-prev" src="" alt="">
+      </div>
+      <label class="flabel">sormak istediğiniz</label>
+      <select id="eF">
+        <option value="genel">Genel El Falı</option>
+        <option value="ask">Aşk & Evlilik Çizgisi</option>
+        <option value="kader">Kader Çizgisi</option>
+        <option value="omur">Ömür & Sağlık Çizgisi</option>
+      </select>
+      <button class="btn" onclick="readFal('e')">✦ ELİMİ OKU ✦</button>
+      <div class="loader" id="ld-e"><div class="orb"></div><p class="ltxt">Elinizdeki çizgiler okunuyor...</p></div>
+      <div class="result" id="r-e">
+        <div class="rhead"><div class="rorb"></div><div><div class="rtitle">El Falınız</div><div class="rsub">Çizgilerin sırrı açıklandı</div></div></div>
+        <div class="rtext" id="r-e-t"></div>
+        <div class="share-bar">
+          <button class="share-btn share-wa" onclick="shareWA('e')">📲 WhatsApp</button>
+          <button class="share-btn share-ig" onclick="shareIG('e')">📸 Instagram</button>
+          <button class="share-btn share-cp" onclick="copyResult('e')">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+    <!-- YÜZ FALI -->
+    <div id="p-f" class="panel" style="display:none">
+      <h2 class="ptitle">👁️ Yüz Falı</h2>
+      <p class="psub">Yüzünüzdeki hatlar ruhunuzun aynasıdır</p>
+      <label class="flabel">adınız</label><input type="text" id="fN" placeholder="Adınızı giriniz..."/>
+      <label class="flabel">yüz fotoğrafı</label>
+      <div class="upzone" id="upzone-f">
+        <input type="file" accept="image/*" onchange="handlePhoto(this,'fPrev')">
+        <span class="uico">👁️</span>
+        <p><strong>Net bir yüz fotoğrafı yükleyin</strong> — ön cephe en iyi sonucu verir</p>
+        <img id="fPrev" class="img-prev" src="" alt="">
+      </div>
+      <label class="flabel">odak</label>
+      <select id="fF">
+        <option value="genel">Genel Yüz Falı & Karakter</option>
+        <option value="ask">Aşk & İlişki Enerjisi</option>
+        <option value="kader">Kader & Yaşam Yolu</option>
+        <option value="saglik">Sağlık & Enerji Okuma</option>
+      </select>
+      <button class="btn" onclick="readFal('f')">✦ YÜZÜMÜ OKU ✦</button>
+      <div class="loader" id="ld-f"><div class="orb"></div><p class="ltxt">Yüzünüz okunuyor...</p></div>
+      <div class="result" id="r-f">
+        <div class="rhead"><div class="rorb"></div><div><div class="rtitle">Yüz Falınız</div><div class="rsub">Hatların sırrı açıklandı</div></div></div>
+        <div class="rtext" id="r-f-t"></div>
+        <div class="share-bar">
+          <button class="share-btn share-wa" onclick="shareWA('f')">📲 WhatsApp</button>
+          <button class="share-btn share-ig" onclick="shareIG('f')">📸 Instagram</button>
+          <button class="share-btn share-cp" onclick="copyResult('f')">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+    <!-- REFERANS -->
+    <div id="refSection" style="display:none;margin-top:20px">
+      <div class="ref-box">
+        <div style="font-family:'Cinzel',serif;font-size:12px;color:var(--muted);margin-bottom:6px">✦ REFERANS KODUN ✦</div>
+        <div class="ref-code" id="refCode">—</div>
+        <div class="ref-desc">Arkadaşın bu kodu kullanırsa sen <strong style="color:var(--gold)">50 ₺</strong> kazanırsın!</div>
+        <button class="btn btn-sm" style="margin-top:10px" onclick="shareRef()">📲 Referansı Paylaş</button>
+      </div>
+    </div>
+    <footer>✦ Alanya Su Falı — Mistik Fal Deneyimi ✦<br>Eğlence amaçlıdır &nbsp;•&nbsp; For entertainment purposes<br><span style="color:#2a1a08">© 2025 Alanya Su Falı</span></footer>
+  </div>
+  <!-- HISTORY PAGE -->
+  <div id="page-history" class="page">
+    <div style="display:flex;align-items:center;gap:12px;margin:20px 0">
+      <button class="btn-outline btn btn-sm" style="width:auto;padding:8px 16px" onclick="goPage('main')">← Geri</button>
+      <h2 style="font-family:'Cinzel',serif;font-size:16px;color:var(--gold)">📜 Fal Geçmişim</h2>
+    </div>
+    <div id="histList"><p style="color:var(--muted);font-style:italic;text-align:center;padding:40px 0">Henüz kaydedilmiş fal yok.</p></div>
+  </div>
+  <!-- ADMIN PAGE -->
+  <div id="page-admin" class="page">
+    <div style="display:flex;align-items:center;gap:12px;margin:20px 0">
+      <button class="btn-outline btn btn-sm" style="width:auto;padding:8px 16px" onclick="goPage('main')">← Çıkış</button>
+      <h2 style="font-family:'Cinzel',serif;font-size:16px;color:var(--gold)">⚙️ Admin Paneli</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><span class="stat-val" id="adTotal">0</span><div class="stat-lbl">Toplam Kullanıcı</div></div>
+      <div class="stat-card"><span class="stat-val" id="adFal">0</span><div class="stat-lbl">Toplam Fal</div></div>
+      <div class="stat-card"><span class="stat-val" id="adRev">0 ₺</span><div class="stat-lbl">Toplam Gelir</div></div>
+      <div class="stat-card"><span class="stat-val" id="adToday">0</span><div class="stat-lbl">Bugünkü Fal</div></div>
+    </div>
+    <h3 style="font-family:'Cinzel',serif;font-size:13px;color:var(--muted);margin-bottom:10px;letter-spacing:.08em">SON KULLANILAR</h3>
+    <div style="overflow-x:auto">
+      <table class="admin-table">
+        <thead><tr><th>Kullanıcı</th><th>Fal Türü</th><th>Tarih</th><th>Durum</th></tr></thead>
+        <tbody id="adTable"></tbody>
+      </table>
+    </div>
+    <h3 style="font-family:'Cinzel',serif;font-size:13px;color:var(--muted);margin:20px 0 10px;letter-spacing:.08em">GELİR GRAFİĞİ (SON 7 GÜN)</h3>
+    <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:10px;padding:16px;display:flex;align-items:flex-end;gap:8px;height:120px" id="revChart"></div>
+  </div>
+</div>
+<script>
+// ── STARS ──────────────────────────────────────────────────────────
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W,H,st=[];
+function iS(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;st=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.3,a:Math.random(),da:(.003+Math.random()*.006)*(Math.random()<.5?1:-1)}));}
+function dS(){ctx.clearRect(0,0,W,H);st.forEach(s=>{s.a=Math.max(.05,Math.min(1,s.a+s.da));if(s.a<=.05||s.a>=1)s.da*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(245,220,140,${s.a})`;ctx.fill();});requestAnimationFrame(dS);}
+iS();dS();window.addEventListener('resize',iS);
+// ── STATE ──────────────────────────────────────────────────────────
+let lang='tr',usd=38,currentUser=null,isAdmin=false,selPkgAmt=350,selPkgName='Tek Fal';
+let history_data=JSON.parse(localStorage.getItem('asf_history')||'[]');
+let users=JSON.parse(localStorage.getItem('asf_users')||'[]');
+const TODAY_KEY = new Date().toISOString().slice(0,10);
+let stats=JSON.parse(localStorage.getItem('asf_stats')||'{"total":0,"fal":0,"rev":0,"today":0,"todayKey":"","daily":[0,0,0,0,0,0,0]}');
+// Günlük sayaç sıfırlama
+if(stats.todayKey !== TODAY_KEY){ stats.today=0; stats.todayKey=TODAY_KEY; localStorage.setItem('asf_stats',JSON.stringify(stats)); }
+// ── PRICES ─────────────────────────────────────────────────────────
+const prices={tek:350,uc:750,aylik:1750};
+async function fetchUSD(){try{const r=await fetch('https://api.exchangerate-api.com/v4/latest/TRY');const d=await r.json();if(d.rates?.USD)usd=Math.round(1/d.rates.USD);}catch(e){}updPrices();}
+function updPrices(){const tr=lang==='tr';const f=t=>tr?`${t} ₺`:`$${Math.round(t/usd)}`;document.getElementById('p1').textContent=f(prices.tek);document.getElementById('p2').textContent=f(prices.uc);document.getElementById('p3').textContent=f(prices.aylik);document.getElementById('pp1').textContent=f(prices.tek);document.getElementById('pp2').textContent=f(prices.uc);document.getElementById('pp3').textContent=f(prices.aylik);}
+fetchUSD();
+// ── FALCILAR ────────────────────────────────────────────────────────
+const FALCILAR=[
+  {id:1,name:'Azra Nur',emoji:'🌸',color:'#8b1a4a',uzman:'Kahve & Tarot Ustası',stars:'★★★★★',bio:'İstanbul doğumlu Azra Nur, 12 yıldır mistik sanatlara adanmış bir ruh rehberidir. Büyükannesinden öğrendiği Türk kahve falı geleneğini modern astrolojiyle harmanlayarak eşsiz bir okuma deneyimi sunar. 3.000\'den fazla danışana rehberlik etmiştir.',exp:'12 yıl',fallar:'Kahve, Tarot, Yıldız'},
+  {id:2,name:'Selene Işık',emoji:'🌙',color:'#1a2a8b',uzman:'Yıldız Haritası Uzmanı',stars:'★★★★★',bio:'Ege\'nin mistik atmosferinde yetişen Selene, vedik astroloji ve batı astrolojisini birleştiren nadir uzmanlardan biridir. İzmir Üniversitesi\'nde psikoloji eğitimi alan Selene, yıldız haritalarını bilinç çalışmasıyla bütünleştirir.',exp:'9 yıl',fallar:'Yıldız, Numeroloji, El Falı'},
+  {id:3,name:'Defne Gölge',emoji:'🔮',color:'#4a1a8b',uzman:'Su & El Falı Ustası',stars:'★★★★☆',bio:'Karadeniz\'in gizemli geleneğinden gelen Defne, su falını nesilden nesile aktarılan bir miras olarak taşır. El çizgisi okuma konusundaki uzmanlığı ile kısa sürede binlerce takipçi kazanmıştır.',exp:'7 yıl',fallar:'Su Falı, El Falı, Rüya'},
+  {id:4,name:'Yıldız Kaya',emoji:'⭐',color:'#8b6b00',uzman:'Tarot & Ruh Rehberi',stars:'★★★★★',bio:'Ankara\'dan İstanbul\'a uzanan mistik yolculuğunda Yıldız, Marsilya ve Rider-Waite tarot geleneklerinde uzmanlaşmıştır. Her kart çekimini meditasyon ve enerji çalışmasıyla destekler. Empati yeteneğiyle tanınan bir seans ustasıdır.',exp:'11 yıl',fallar:'Tarot, Yüz Falı, Enerji'},
+  {id:5,name:'Luna Derin',emoji:'🌊',color:'#006b6b',uzman:'Mistik Rehber & Şifacı',stars:'★★★★★',bio:'Kıbrıs kökenli Luna, Akdeniz\'in kadim bilgeliğini modern spiritüel pratiklerle buluşturur. Kristal okuma, su falı ve yüz falındaki ustalığıyla özellikle duygusal iyileşme süreçlerinde danışanlarına derin içgörüler sunar.',exp:'15 yıl',fallar:'Su, Yüz, Kristal, Tarot'},
+  {id:6,name:'Mehtap Boz',emoji:'🌺',color:'#8b1a6b',uzman:'Kahve & Yüz Falı',stars:'★★★★☆',bio:'Anadolu\'nun geleneksel falcılık kültürünü yaşatan Mehtap, özellikle fiziyognomi — yüzden karakter ve kader okuma — alanında kendine özgü bir yöntem geliştirmiştir. Her seans öncesi kadim bir dua ritüeli uygular.',exp:'8 yıl',fallar:'Kahve, Yüz Falı, Runes'},
+];
+let selFalci=null;
+function renderFalcilar(){
+  const s=document.getElementById('falciScroll');
+  s.innerHTML=FALCILAR.map(f=>`
+    <div class="falci-card" onclick="openFalci(${f.id})" id="fc-${f.id}">
+      <div class="falci-avatar" style="background:${f.color}22;border-color:${f.color}55">${f.emoji}</div>
+      <div class="falci-name">${f.name}</div>
+      <div class="falci-uzman">${f.uzman}</div>
+      <div class="falci-stars">${f.stars}</div>
+      <button class="falci-btn">Profili Gör</button>
+    </div>`).join('');
+}
+renderFalcilar();
+function openFalci(id){
+  const f=FALCILAR.find(x=>x.id===id);selFalci=f;
+  document.getElementById('falciDetail').innerHTML=`
+    <div class="falci-big-avatar" style="background:${f.color}22;border-color:${f.color}55">${f.emoji}</div>
+    <div style="font-family:'Cinzel',serif;font-size:18px;color:var(--gold);margin-bottom:4px">${f.name}</div>
+    <div style="font-size:13px;color:var(--muted);font-style:italic;margin-bottom:6px">${f.uzman}</div>
+    <div style="font-size:14px;color:#d4a843;margin-bottom:4px">${f.stars}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px">📅 ${f.exp} deneyim &nbsp;|&nbsp; 🔮 ${f.fallar}</div>
+    <div style="height:1px;background:rgba(212,168,67,.15);margin-bottom:14px"></div>
+    <div class="falci-bio">${f.bio}</div>`;
+  openModal('falciModal');
+}
+function bookFalci(){
+  closeModal('falciModal');
+  window.open(`https://wa.me/905011397802?text=Merhaba, ${selFalci?.name||'falcı'} ile kişisel seans almak istiyorum.`,'_blank');
+}
+// ── TABS ───────────────────────────────────────────────────────────
+function showTab(t){
+  ['k','t','y','s','e','f'].forEach(p=>{
+    const el=document.getElementById('p-'+p);if(el)el.style.display='none';
+    const tb=document.getElementById('tab-'+p);if(tb)tb.classList.remove('active');
+  });
+  document.getElementById('p-'+t).style.display='block';
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='t')initTarot();
+}
+// ── PHOTO ──────────────────────────────────────────────────────────
+function handlePhoto(inp,prevId){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{const p=document.getElementById(prevId);p.src=e.target.result;p.style.display='block';};r.readAsDataURL(f);
+}
+['k','e','f'].forEach(id=>{
+  const uz=document.getElementById('upzone-'+id);if(!uz)return;
+  uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('drag')});
+  uz.addEventListener('dragleave',()=>uz.classList.remove('drag'));
+  uz.addEventListener('drop',e=>{e.preventDefault();uz.classList.remove('drag');const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=ev=>{const prev=id+'Prev';document.getElementById(prev).src=ev.target.result;document.getElementById(prev).style.display='block';};r.readAsDataURL(f);}});
+});
+// ── TAROT ──────────────────────────────────────────────────────────
+const DECK=[{n:'The Fool',e:'🃏',m:'Yeni başlangıç'},{n:'The Magician',e:'🌟',m:'Güç & Yaratıcılık'},{n:'High Priestess',e:'🌙',m:'Sezgi & Gizem'},{n:'The Empress',e:'🌺',m:'Bereket & Güzellik'},{n:'The Emperor',e:'👑',m:'Otorite & Liderlik'},{n:'The Lovers',e:'💕',m:'Aşk & Seçimler'},{n:'The Chariot',e:'⚡',m:'Zafer & İrade'},{n:'Strength',e:'🦁',m:'Cesaret & Sabır'},{n:'The Hermit',e:'🕯️',m:'Bilgelik & Arayış'},{n:'Wheel',e:'☯️',m:'Döngüler & Şans'},{n:'Justice',e:'⚖️',m:'Denge & Doğruluk'},{n:'The Star',e:'⭐',m:'Umut & Yenilenme'},{n:'The Moon',e:'🌕',m:'Sezgi & Gizem'},{n:'The Sun',e:'☀️',m:'Sevinç & Başarı'},{n:'Judgement',e:'🔔',m:'Uyanış & Karar'},{n:'The World',e:'🌍',m:'Tamamlanma & Zafer'}];
+let tRev=[],tSel=[];
+function initTarot(){const g=document.getElementById('tGrid');g.innerHTML='';tRev=[];tSel=[];document.getElementById('tBtn').disabled=true;document.getElementById('r-t').classList.remove('on');const sh=[...DECK].sort(()=>Math.random()-.5).slice(0,9);sh.forEach((c,i)=>{const s=document.createElement('div');s.className='tcard';s.innerHTML=`<div class="cbp"></div><span class="csi">✦</span><span class="chi">${i+1}</span><div class="cc"><span class="ce">${c.e}</span><div class="cn">${c.n}</div><div class="cm">${c.m}</div></div>`;s.onclick=()=>{if(s.classList.contains('rev')||tRev.length>=3)return;s.classList.add('rev');tRev.push(i);tSel.push(c);if(tRev.length===3)document.getElementById('tBtn').disabled=false;};g.appendChild(s);});}
+// ── API CALLS ──────────────────────────────────────────────────────
+async function sha256(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function callAPI(body){
+  if(body.type === 'payment'){
+    try {
+      const res = await fetch('/api/payment', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(body)
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      return {data};
+    } catch(e) {
+      return {data:{success:false,error:'Ödeme servisi şu an kullanılamıyor. Lütfen WhatsApp üzerinden iletişime geçin.'}};
+    }
+  }
+  // Gemini — önce backend proxy dene, başarısız olursa doğrudan API'ye dön
+  const GEMINI_KEY = 'AIzaSyB08TTbBBiWfKPMsdxplVvLBCMQcSxKakM';
+  const systemText = body.system || '';
+  const msgs = body.messages || [];
+  const geminiContents = msgs.map(m => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.content }]
+  }));
+  const reqBody = {
+    contents: geminiContents,
+    generationConfig: { maxOutputTokens: body.max_tokens || 1000 }
+  };
+  if(systemText) reqBody.systemInstruction = { parts: [{ text: systemText }] };
+
+  // Proxy dene
+  try {
+    const proxyRes = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody)
+    });
+    if(proxyRes.ok) {
+      const data = await proxyRes.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if(text) return { content: [{ text }] };
+    }
+  } catch(_) {}
+
+  // Fallback: doğrudan Gemini API
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + GEMINI_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(reqBody)
+  });
+  if(!res.ok) throw new Error('Gemini API hatası: ' + res.status);
+  const data = await res.json();
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  return { content: [{ text }] };
+}
+function buildBody(type){
+  const SYS='Sen mistik bir fal ustasısın. Yorumların şiirsel, akıcı ve kişisel olsun. Yalnızca fal yorumunu ver.';
+  const prompts={
+    k:()=>{const n=document.getElementById('kN').value||'Misafir';const q=document.getElementById('kQ').value;const hp=document.querySelector('#upzone-k input').files.length>0;return `${n} için kahve falı. ${hp?'Fincan fotoğrafı yüklendi, kahve şekillerini (hayvan, sembol, nesne) yorumla.':'Fincanın sağ, sol, kulp bölgelerini değerlendir.'} ${q?`Sorusu: "${q}"`:''} Şiirsel, mistik, kişisel. 3-4 paragraf.`;},
+    t:()=>{const n=document.getElementById('tN').value||'Misafir';const k=document.getElementById('tK').value;const c=tSel.map(x=>x.n).join(', ');return `${n} için tarot okuması. Kartlar (Geçmiş–Şimdi–Gelecek): ${c}. Konu: ${k}. Her kartı pozisyonuna göre yorumla, bütüncül mesaj ver. 4 paragraf.`;},
+    y:()=>{const n=document.getElementById('yN').value||'Misafir';const d=document.getElementById('yD').value;const t=document.getElementById('yTi').value;const c=document.getElementById('yC').value;const f=document.getElementById('yF').value;return `${n} için yıldız haritası. Doğum: ${d||'bilinmiyor'}, saat: ${t||'bilinmiyor'}, şehir: ${c||'Alanya'}. Odak: ${f}. Güneş burcu, Ay etkisi, numeroloji. 4 paragraf.`;},
+    s:()=>{const n=document.getElementById('sN').value||'Misafir';const col=document.getElementById('sC').value;const hr=document.getElementById('sH').value;const q=document.getElementById('sQ').value;return `${n} için su falı. Renk: ${col}, vakit: ${hr}. ${q?`Sorusu: "${q}"`:''}  Suyun titreşimleri, enerjisi. 3-4 paragraf.`;},
+    e:()=>{const n=document.getElementById('eN').value||'Misafir';const f=document.getElementById('eF').value;const hp=document.querySelector('#upzone-e input').files.length>0;return `${n} için el falı — palmistry. ${hp?'El fotoğrafı yüklendi. Avuç içi çizgilerini (yaşam, kader, kalp, akıl çizgileri) yorumla.':'Genel el falı yorumu yap.'} Odak: ${f}. Çizgilerin mistik anlamları, geleceğe dair işaretler. 3-4 paragraf.`;},
+    f:()=>{const n=document.getElementById('fN').value||'Misafir';const f=document.getElementById('fF').value;const hp=document.querySelector('#upzone-f input').files.length>0;return `${n} için yüz falı — fizyognomi. ${hp?'Yüz fotoğrafı yüklendi. Alın, göz, burun, çene hatlarını yorumla.':'Genel yüz falı yorumu yap.'} Odak: ${f}. Yüz hatlarının karaktere ve kadere yansıması. 3-4 paragraf.`;}
+  };
+  return{system:SYS,messages:[{role:'user',content:prompts[type]()}],max_tokens:1000};
+}
+async function readFal(type){
+  const ld=document.getElementById('ld-'+type),re=document.getElementById('r-'+type),tx=document.getElementById('r-'+type+'-t');
+  re.classList.remove('on');ld.classList.add('on');
+  try{
+    const data=await callAPI(buildBody(type));
+    const text=data.content?.[0]?.text||'Kozmik bağlantı kurulamadı. Lütfen tekrar deneyin.';
+    ld.classList.remove('on');re.classList.add('on');tx.textContent='';
+    const cur=document.createElement('span');cur.className='tcur';tx.appendChild(cur);
+    let i=0;const tim=setInterval(()=>{if(i<text.length){cur.insertAdjacentText('beforebegin',text[i]);i++;re.scrollIntoView({behavior:'smooth',block:'nearest'});}else{clearInterval(tim);cur.remove();saveToHistory(type,text);}},14);
+  }catch(e){ld.classList.remove('on');re.classList.add('on');tx.textContent='Yıldızlar şu an sessiz. Lütfen tekrar deneyin.';}
+}
+// ── HISTORY ────────────────────────────────────────────────────────
+const TYPE_NAMES={k:'☕ Kahve Falı',t:'🎴 Tarot',y:'✨ Yıldız Haritası',s:'💧 Su Falı',e:'🤚 El Falı',f:'👁️ Yüz Falı'};
+function saveToHistory(type,text){
+  history_data.unshift({type,text,date:new Date().toLocaleDateString('tr-TR'),ts:Date.now()});
+  if(history_data.length>50)history_data=history_data.slice(0,50);
+  localStorage.setItem('asf_history',JSON.stringify(history_data));
+  stats.fal++;stats.today++;stats.daily[6]++;stats.rev+=350;
+  localStorage.setItem('asf_stats',JSON.stringify(stats));
+}
+function renderHistory(){
+  const el=document.getElementById('histList');
+  if(!history_data.length){el.innerHTML='<p style="color:var(--muted);font-style:italic;text-align:center;padding:40px 0">Henüz kaydedilmiş fal yok.</p>';return;}
+  el.innerHTML=history_data.map((h,i)=>`
+    <div class="hist-item" onclick="toggleHist(${i})">
+      <div class="hist-top"><span class="hist-type">${TYPE_NAMES[h.type]||h.type}</span><span class="hist-date">${h.date}</span></div>
+      <div class="hist-preview">${h.text.slice(0,120)}...</div>
+      <div class="hist-expand" id="he-${i}">${h.text}</div>
+    </div>`).join('');
+}
+function toggleHist(i){const el=document.getElementById('he-'+i);el.style.display=el.style.display==='block'?'none':'block';}
+// ── PAGES ──────────────────────────────────────────────────────────
+function goPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if(p==='history')renderHistory();
+  if(p==='admin')renderAdmin();
+  window.scrollTo(0,0);
+}
+// ── AUTH ───────────────────────────────────────────────────────────
+function openAuth(){
+  if(currentUser){
+    showUserMenu();
+  } else {
+    openModal('authModal');
+  }
+}
+function showUserMenu(){
+  document.getElementById('umName').textContent = currentUser.name;
+  document.getElementById('umEmail').textContent = currentUser.email;
+  openModal('userModal');
+}
+function doLogout(){
+  currentUser=null;
+  closeModal('userModal');
+  document.getElementById('navUser').textContent='👤 Giriş';
+  document.getElementById('refSection').style.display='none';
+  showToast('Çıkış yapıldı. Görüşmek üzere! 🌙');
+}
+function setAuthTab(t,btn){['giris','kayit','admin'].forEach(x=>document.getElementById('auth-'+x).style.display=x===t?'block':'none');document.querySelectorAll('.auth-tab').forEach(b=>b.classList.remove('active'));if(btn&&btn.classList)btn.classList.add('active');}
+async function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  if(!email||!pass){showToast('E-posta ve şifre gerekli');return;}
+  const passHash=await sha256(pass);
+  const user=users.find(u=>u.email===email&&u.pass===passHash);
+  if(!user){showToast('Hatalı e-posta veya şifre');return;}
+  currentUser=user;closeModal('authModal');
+  document.getElementById('navUser').textContent='👤 '+user.name.split(' ')[0];
+  document.getElementById('refSection').style.display='block';
+  document.getElementById('refCode').textContent=user.ref;
+  showToast('Hoş geldin, '+user.name+'! 🌙');
+}
+async function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  if(!name||!email||!pass){showToast('Tüm alanları doldur');return;}
+  if(users.find(u=>u.email===email)){showToast('Bu e-posta zaten kayıtlı');return;}
+  if(pass.length<6){showToast('Şifre en az 6 karakter olmalı');return;}
+  const passHash=await sha256(pass);
+  const ref='ASF'+Math.random().toString(36).slice(2,7).toUpperCase();
+  const user={name,email,pass:passHash,ref,date:new Date().toLocaleDateString('tr-TR')};
+  users.push(user);localStorage.setItem('asf_users',JSON.stringify(users));
+  stats.total++;localStorage.setItem('asf_stats',JSON.stringify(stats));
+  currentUser=user;closeModal('authModal');
+  document.getElementById('navUser').textContent='👤 '+name.split(' ')[0];
+  document.getElementById('refSection').style.display='block';
+  document.getElementById('refCode').textContent=ref;
+  showToast('Hesabın oluşturuldu! ✨ Hoş geldin, '+name);
+}
+async function doAdminLogin(){
+  const p=document.getElementById('adminPass').value;
+  if(!p){showToast('Şifre gerekli');return;}
+  const passHash=await sha256(p);
+  try{
+    const res=await fetch('/api/admin-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passwordHash:passHash})});
+    const data=await res.json();
+    if(data.success){isAdmin=true;closeModal('authModal');goPage('admin');document.getElementById('navUser').textContent='⚙️ Admin';}
+    else showToast('Hatalı şifre');
+  }catch(e){showToast('Bağlantı hatası');}
+}
+// ── ADMIN ──────────────────────────────────────────────────────────
+function renderAdmin(){
+  document.getElementById('adTotal').textContent=stats.total||users.length;
+  document.getElementById('adFal').textContent=stats.fal;
+  document.getElementById('adRev').textContent=(stats.rev||0).toLocaleString('tr-TR')+' ₺';
+  document.getElementById('adToday').textContent=stats.today;
+  const tbody=document.getElementById('adTable');
+  tbody.innerHTML=history_data.slice(0,10).map(h=>`<tr><td>${currentUser?.name||'Misafir'}</td><td>${TYPE_NAMES[h.type]}</td><td>${h.date}</td><td><span class="badge badge-ok">Tamamlandı</span></td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:16px">Henüz fal yok</td></tr>';
+  const chart=document.getElementById('revChart');
+  const days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  const vals=stats.daily||[0,0,0,0,0,0,0];
+  const mx=Math.max(...vals,1);
+  chart.innerHTML=vals.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="flex:1;width:100%;background:rgba(212,168,67,${.1+.7*(v/mx)});border-radius:4px 4px 0 0;min-height:4px;border:1px solid rgba(212,168,67,.2)"></div><div style="font-size:9px;color:var(--muted);font-family:'Cinzel',serif">${days[i]}</div></div>`).join('');
+}
+// ── PAYMENT (iyzico) ───────────────────────────────────────────────
+function openPayment(){ openModal('payModal'); }
+function selPkg(el,amt,key){document.querySelectorAll('.pkg').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');selPkgAmt=amt;selPkgName=el.querySelector('.pkg-name').textContent;}
+function setPayTab(t,btn){document.getElementById('pay-iyzico').style.display='block';document.querySelectorAll('.pay-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function fmtCard(el){
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+function fmtExpiry(el){
+  let v = el.value.replace(/\D/g,'').substring(0,4);
+  if(v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+  el.value = v;
+}
+async function doPayment(){
+  if(!selPkgAmt){ showToast('Lütfen bir paket seçin'); return; }
+  const name     = document.getElementById('iyziName')?.value.trim();
+  const surname  = document.getElementById('iyziSurname')?.value.trim();
+  const email    = document.getElementById('payEmail')?.value.trim();
+  const cardName = document.getElementById('iyziCardName')?.value.trim();
+  const cardNum  = document.getElementById('iyziCardNumber')?.value.replace(/\s/g,'');
+  const expiry   = document.getElementById('iyziExpiry')?.value.replace(/\s/g,'').split('/');
+  const cvc      = document.getElementById('iyziCvc')?.value.trim();
+  if(!name||!surname||!email||!cardName||!cardNum||!expiry||!cvc){
+    showToast('Lütfen tüm alanları doldurun'); return;
+  }
+  if(cardNum.length < 16){ showToast('Geçersiz kart numarası'); return; }
+  const expMonth = expiry[0]?.trim();
+  const expYear  = '20' + (expiry[1]?.trim() || '');
+  const btn = document.getElementById('payBtn');
+  btn.disabled = true; btn.textContent = '⏳ İşleniyor...';
+  try{
+    const res = await callAPI({
+      type: 'payment',
+      amount: selPkgAmt * 100,
+      description: selPkgName,
+      email, name, surname,
+      cardHolderName: cardName,
+      cardNumber: cardNum,
+      expireMonth: expMonth,
+      expireYear: expYear,
+      cvc
+    });
+    if(res?.data?.success || res?.success){
+      closeModal('payModal');
+      showToast('✅ Ödeme başarılı! ' + selPkgName + ' aktif edildi.');
+      stats.rev = (stats.rev||0) + selPkgAmt;
+      localStorage.setItem('asf_stats', JSON.stringify(stats));
+      ['iyziName','iyziSurname','payEmail','iyziCardName','iyziCardNumber','iyziExpiry','iyziCvc'].forEach(id=>{
+        const el=document.getElementById(id); if(el) el.value='';
+      });
+    } else {
+      const errMsg = res?.data?.error || res?.error || 'Ödeme işlemi başarısız. Lütfen tekrar deneyin.';
+      showToast('❌ ' + errMsg);
+    }
+  }catch(e){
+    showToast('Bağlantı hatası. Lütfen tekrar deneyin.');
+  }
+  btn.disabled = false; btn.textContent = '✦ ÖDE & BAŞLA ✦';
+}
+// ── SHARE ──────────────────────────────────────────────────────────
+function getResultText(type){return document.getElementById('r-'+type+'-t')?.textContent||'';}
+function shareWA(type){const t=getResultText(type);if(!t)return;const msg=encodeURIComponent(`✨ Alanya Su Falı — ${TYPE_NAMES[type]}\n\n${t.slice(0,500)}...\n\n🔮 alanyasufali.com`);window.open(`https://wa.me/?text=${msg}`,'_blank');}
+function shareIG(type){const t=getResultText(type);if(!t)return;navigator.clipboard.writeText(t+'\n\n🔮 alanyasufali.com').then(()=>showToast('Metin kopyalandı — Instagram\'da yapıştır!'));}
+function copyResult(type){const t=getResultText(type);if(!t)return;navigator.clipboard.writeText(t).then(()=>showToast('Fal metni kopyalandı!'));}
+function shareRef(){const code=document.getElementById('refCode').textContent;const msg=encodeURIComponent(`🔮 Alanya Su Falı'nda beni bul! Referans kodum: ${code} — kullanırsan ikimize de indirim kazandırıyoruz! alanyasufali.com`);window.open(`https://wa.me/?text=${msg}`,'_blank');}
+// ── MODALS ─────────────────────────────────────────────────────────
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+// ── TOAST ──────────────────────────────────────────────────────────
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+// ── CHAT ───────────────────────────────────────────────────────────
+let chatHist=[],chatOpen=false;
+const SUGGS=['Aşk falıma bak 💕','Kariyer enerjim ✨','Bu ay nasıl? 🌙','Burç yorumum ⭐'];
+function renderSuggs(){const el=document.getElementById('suggs');if(!chatOpen||chatHist.length>0){el.innerHTML='';return;}el.innerHTML=SUGGS.map(s=>`<button class="sug" onclick="qSug('${s}')">${s}</button>`).join('');}
+function qSug(t){document.getElementById('cinp').value=t;document.getElementById('suggs').innerHTML='';sendChat();}
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatPanel').classList.toggle('open',chatOpen);if(chatOpen&&!chatHist.length){renderSuggs();setTimeout(()=>addBot('Merhaba sevgili ruh... 🌙 Ben Sena, mistik rehberiniz. Bugün hangi sorunuz var?'),350);}}
+function addBot(t){const m=document.getElementById('cmsgs');const d=document.createElement('div');d.className='cmsg bot';d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
+function addUsr(t){const m=document.getElementById('cmsgs');const d=document.createElement('div');d.className='cmsg usr';d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
+function addTyping(){const m=document.getElementById('cmsgs');const d=document.createElement('div');d.className='cmsg bot';d.id='typDot';d.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';m.appendChild(d);m.scrollTop=m.scrollHeight;return d;}
+async function sendChat(){
+  const inp=document.getElementById('cinp');const txt=inp.value.trim();if(!txt)return;
+  inp.value='';document.getElementById('suggs').innerHTML='';addUsr(txt);chatHist.push({role:'user',content:txt});
+  const dot=addTyping();
+  try{
+    const data=await callAPI({system:'Sen "Alanya Su Falı" uygulamasının mistik rehberisin. Adın Sena. Gizemli, sıcak, şiirsel konuşursun. Kısa akıcı cevaplar ver (2-3 cümle).',messages:chatHist,max_tokens:280});
+    const reply=data.content?.[0]?.text||'...';dot.remove();addBot(reply);chatHist.push({role:'assistant',content:reply});
+    if(chatHist.length>16)chatHist=chatHist.slice(-16);
+  }catch(e){dot.remove();addBot('Bir anlığına sessizleştim... Tekrar dener misin?');}
+}
+document.getElementById('cinp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
+// ── LANG ───────────────────────────────────────────────────────────
+function setLang(l){lang=l;document.querySelectorAll('.lbtn').forEach(b=>b.classList.remove('active'));document.getElementById('l'+l).classList.add('active');updPrices();}
+</script>
+</body>
+</html>
